@@ -177,7 +177,7 @@ UPDATE solicitacao_coleta SET status = 'COLETADA' WHERE id_solicitacao = ?;
 DELETE FROM ecoponto WHERE id_ecoponto = ?;</pre>
 
   <h2>Parte 2 – Controle de Versão (Git e GitHub)</h2>
-  <p><strong>Link do Repositório GitHub:</strong> <code>[INSIRA AQUI A URL DO SEU REPOSITÓRIO NO GITHUB]</code></p>
+  <p><strong>Link do Repositório GitHub:</strong> <a href="https://github.com/lucianohenriques/ecobairro-mvp">https://github.com/lucianohenriques/ecobairro-mvp</a></p>
   <p><strong>Histórico de Commits Principais (branch <code>main</code>):</strong></p>
   <ol>
     <li><code>feat: estrutura inicial do repositorio e scripts SQL (MySQL e SQLite) da Atividade 2</code></li>
@@ -204,7 +204,7 @@ DELETE FROM ecoponto WHERE id_ecoponto = ?;</pre>
   </table>
 
   <h3>Instruções de Execução e Testes</h3>
-  <pre>git clone &lt;URL_DO_REPOSITORIO_GITHUB&gt;
+  <pre>git clone https://github.com/lucianohenriques/ecobairro-mvp.git
 cd ecobairro-mvp
 python server.py                    # Inicia aplicação em http://127.0.0.1:8000
 python database/verificar_banco.py  # Exibe registros das 6 tabelas SQLite

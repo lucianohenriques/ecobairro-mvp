@@ -90,7 +90,7 @@ DELETE FROM ecoponto WHERE id_ecoponto = ?;
 
 ## Parte 2 – Controle de Versão com Git e GitHub
 
-- **Repositório GitHub:** `[COLE AQUI O LINK DO SEU REPOSITÓRIO NO GITHUB]`
+- **Repositório GitHub:** `https://github.com/lucianohenriques/ecobairro-mvp`
 - **Branch principal:** `main`
 - **Histórico de commits realizados (boas práticas de versionamento incremental):**
   1. `feat: estrutura inicial do repositorio e scripts SQL (MySQL e SQLite) da Atividade 2`
@@ -131,7 +131,7 @@ Arquitetura em camadas conforme a Unidade III: **Usuário → Interface Web (HTM
 1. **Pré-requisitos:** Python 3.10+ instalado (sem bibliotecas externas), Git e navegador web atualizado.
 2. **Execução:**
    ```bash
-   git clone <URL_DO_REPOSITORIO>
+   git clone https://github.com/lucianohenriques/ecobairro-mvp.git
    cd ecobairro-mvp
    python server.py
    ```
@@ -147,7 +147,7 @@ Arquitetura em camadas conforme a Unidade III: **Usuário → Interface Web (HTM
 
 ## Evidências Obrigatórias (Checklist para Anexo na Entrega)
 
-- [ ] **Link do repositório GitHub:** `[inserir URL pública do repositório]`
+- [x] **Link do repositório GitHub:** `https://github.com/lucianohenriques/ecobairro-mvp`
 - [ ] **Captura 1 — Interface do Sistema:** print das telas principais em `http://127.0.0.1:8000` (Login/Cadastro, Painel com KPIs, Fila FIFO/Solicitações, Relatórios).
 - [ ] **Captura 2 — Banco de Dados com Registros:** print da aba **Banco SQL** no sistema ou da saída do comando `python database/verificar_banco.py` exibindo as 6 tabelas populadas.
 - [ ] **Captura 3 — Histórico de Commits:** print da página de commits no GitHub ou do comando `git log --oneline`.

@@ -145,7 +145,7 @@ ecobairro-mvp/
 
 ```bash
 # 1. Clonar o repositório
-git clone <URL_DO_SEU_REPOSITORIO_GITHUB>
+git clone https://github.com/lucianohenriques/ecobairro-mvp.git
 cd ecobairro-mvp
 
 # 2. Iniciar o servidor web + API REST + banco SQLite (criado automaticamente)
