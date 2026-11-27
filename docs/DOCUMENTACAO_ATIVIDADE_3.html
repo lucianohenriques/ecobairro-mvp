@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atividade Prática 3 — Documentação Técnica EcoBairro MVP</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1f2933;
+      line-height: 1.5;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px;
+      background: #fff;
+    }
+    .header-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 24px;
+      color: #111827;
+      margin: 4px 0;
+    }
+    .subtitle {
+      color: #52606d;
+      font-size: 13px;
+      border-bottom: 2px solid #0f5132;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 12px 16px;
+      margin: 14px 0 20px;
+      font-size: 13px;
+    }
+    .callout strong.label {
+      display: block;
+      color: #0f5132;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      font-size: 11.5px;
+    }
+    h2 {
+      font-size: 17px;
+      color: #0f5132;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+    h3 {
+      font-size: 14px;
+      color: #111827;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    p, li { font-size: 13px; }
+    ul, ol { padding-left: 20px; margin-bottom: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.5px;
+    }
+    th {
+      background: #0f5132;
+      color: #fff;
+      text-align: left;
+      padding: 8px 10px;
+    }
+    td {
+      border: 1px solid #d9e2ec;
+      padding: 7px 10px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0f5132;
+      padding: 10px 12px;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    code {
+      background: #edf2f7;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+    }
+    .evidence-box {
+      border: 1.5px dashed #15803d;
+      background: #fafdfb;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 10px;
+      border-top: 1px solid #d9e2ec;
+      font-size: 11px;
+      color: #616e7c;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print {
+      body { padding: 0; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header-meta">Projetos e Práticas de Extensão II • Análise e Desenvolvimento de Sistemas (Unidade III)</div>
+  <h1>Documentação Técnica do MVP — Projeto EcoBairro</h1>
+  <div class="subtitle">Atividade Prática 3 — Desenvolvimento do MVP Funcional, Integração SQLite, Git/GitHub e Documentação</div>
+
+  <div class="callout">
+    <strong class="label">Continuidade das Atividades 1 e 2</strong>
+    Este MVP implementa de forma funcional os requisitos da <strong>Atividade Prática 1</strong> (EcoBairro — Coleta Seletiva e Descarte Sustentável) e a modelagem relacional completa de <strong>5 tabelas + 4 algoritmos</strong> da <strong>Atividade Prática 2</strong>, utilizando API REST em Python 3 integrada a banco real SQLite 3 (<code>ecobairro.db</code>).
+  </div>
+
+  <h2>Parte 1 – Desenvolvimento do MVP</h2>
+
+  <h3>1.1 Interface Desenvolvida</h3>
+  <p>Aplicação web responsiva (HTML5, CSS3 e JavaScript ES6+) com a paleta oficial da Atividade 1 (verde floresta <code>#0f5132</code> e verde esmeralda <code>#15803d</code>), composta por 7 telas integradas e 3 modais de ação:</p>
+  <ul>
+    <li><strong>Acesso e Cadastro:</strong> login (RF02), cadastro completo com CPF/CNPJ (RF01) e botões de contas de demonstração para os 3 perfis (<code>MORADOR</code>, <code>COLETOR</code> e <code>GESTOR</code>).</li>
+    <li><strong>Painel Inicial (Dashboard):</strong> KPIs em tempo real, notificações de andamento (RF07) e solicitações recentes.</li>
+    <li><strong>Nova Solicitação de Coleta:</strong> seleção de categoria com exibição da orientação de descarte, quantidade estimada, endereço e descrição (RF03 / Algoritmo 2).</li>
+    <li><strong>Consulta e Fila FIFO:</strong> filtros por texto, bairro, categoria e status (RF04 / Algoritmo 4), alternador de <strong>Fila FIFO por bairro</strong> (RF08 / Algoritmo 3) e ações de agendar, iniciar rota, concluir com peso real e avaliar (1 a 5 estrelas).</li>
+    <li><strong>Ecopontos:</strong> pesquisa pública por bairro/material (RF06) e CRUD completo para o perfil <code>GESTOR</code> (RF09).</li>
+    <li><strong>Relatórios Gerenciais:</strong> indicadores agrupados por bairro e categoria com exportação real em <strong>CSV</strong> (RF10 / HU05).</li>
+    <li><strong>Visão Banco SQL:</strong> inspeção ao vivo das 6 tabelas do banco SQLite 3.</li>
+  </ul>
+
+  <h3>1.2 Regras de Negócio Implementadas</h3>
+  <table>
+    <thead>
+      <tr><th style="width:80px;">Código</th><th>Regra de Negócio</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>RN01</strong></td><td>Não permitir cadastro de usuários com e-mail ou CPF/CNPJ duplicado (validação API + restrição <code>UNIQUE</code>).</td></tr>
+      <tr><td><strong>RN02</strong></td><td>Não permitir campos obrigatórios vazios, e-mail malformado, CPF/CNPJ inválido (≠ 11/14 dígitos) ou senha com menos de 6 caracteres.</td></tr>
+      <tr><td><strong>RN03</strong></td><td>Validar acesso por e-mail e senha comparando contra hash criptográfico PBKDF2-HMAC-SHA256 (RNF01).</td></tr>
+      <tr><td><strong>RN04</strong></td><td>Permitir acesso às rotas e telas internas apenas para usuários autenticados via token Bearer.</td></tr>
+      <tr><td><strong>RN05</strong></td><td>Garantir ciclo de vida válido da solicitação: <code>PENDENTE</code> → <code>AGENDADA</code> → <code>EM_ROTA</code> → <code>COLETADA</code> (ou <code>CANCELADA</code>).</td></tr>
+      <tr><td><strong>RN06</strong></td><td>Aplicar controle por perfil: <code>COLETOR</code>/<code>GESTOR</code> agendam e concluem; <code>GESTOR</code> gerencia ecopontos; <code>MORADOR</code> visualiza e cancela apenas suas solicitações pendentes.</td></tr>
+      <tr><td><strong>RN07</strong></td><td>Não permitir conclusão de coleta com peso coletado zerado ou negativo (<code>peso_coletado_kg &gt; 0</code>).</td></tr>
+      <tr><td><strong>RN08</strong></td><td>Permitir avaliação (nota 1 a 5) apenas uma vez por solicitação, somente após status <code>COLETADA</code> e pelo morador solicitante.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.3 Verificação com o Banco de Dados</h3>
+  <p>Todas as operações de cadastro, consulta, atualização e exclusão persistem diretamente em <code>database/ecobairro.db</code> (SQLite 3 com <code>PRAGMA foreign_keys = ON</code>), acompanhado pelo script equivalente para MySQL 8+ (<code>database/ecobairro.sql</code>). Tabelas ativas: <code>usuario</code>, <code>categoria_residuo</code>, <code>solicitacao_coleta</code>, <code>atendimento_coleta</code>, <code>avaliacao</code> e <code>ecoponto</code>.</p>
+  <pre>-- Exemplos de instruções SQL executadas pela aplicação
+INSERT INTO solicitacao_coleta (id_usuario, id_categoria, descricao_itens, quantidade_estimada, endereco_coleta, status)
+VALUES (?, ?, ?, ?, ?, 'PENDENTE');
+
+SELECT s.id_solicitacao, u.nome, u.bairro, c.nome_categoria, s.status
+FROM solicitacao_coleta s
+INNER JOIN usuario u ON u.id_usuario = s.id_usuario
+INNER JOIN categoria_residuo c ON c.id_categoria = s.id_categoria
+ORDER BY s.data_solicitacao ASC; -- Fila FIFO (Algoritmo 3)
+
+UPDATE solicitacao_coleta SET status = 'COLETADA' WHERE id_solicitacao = ?;
+DELETE FROM ecoponto WHERE id_ecoponto = ?;</pre>
+
+  <h2>Parte 2 – Controle de Versão (Git e GitHub)</h2>
+  <p><strong>Link do Repositório GitHub:</strong> <code>[INSIRA AQUI A URL DO SEU REPOSITÓRIO NO GITHUB]</code></p>
+  <p><strong>Histórico de Commits Principais (branch <code>main</code>):</strong></p>
+  <ol>
+    <li><code>feat: estrutura inicial do repositorio e scripts SQL (MySQL e SQLite) da Atividade 2</code></li>
+    <li><code>feat: implementa API REST em Python com persistencia SQLite e regras de negocio</code></li>
+    <li><code>feat: desenvolve interface web responsiva com paleta e telas das Atividades 1 e 2</code></li>
+    <li><code>feat: integra front-end a API REST com autenticacao, fila FIFO, avaliacoes, ecopontos e relatorios</code></li>
+    <li><code>fix: garante fechamento deterministico das conexoes SQLite via contextmanager</code></li>
+    <li><code>test: adiciona testes de integracao da API/regras de negocio e verificador SQLite</code></li>
+    <li><code>docs: adiciona documentacao tecnica completa no README e relatorio da Atividade 3</code></li>
+  </ol>
+
+  <h2>Parte 3 – Documentação Técnica e Execução</h2>
+  <table>
+    <thead>
+      <tr><th style="width:180px;">Tecnologia</th><th>Finalidade</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>HTML5 &amp; CSS3</strong></td><td>Interface web responsiva, formulários, tabelas, modais e identidade visual EcoBairro</td></tr>
+      <tr><td><strong>JavaScript (ES6+)</strong></td><td>Consumo da API REST (<code>fetch</code>), filtros em tempo real e exportação CSV</td></tr>
+      <tr><td><strong>Python 3</strong></td><td>Servidor HTTP + API REST sem dependências externas, autenticação e hash PBKDF2-SHA256</td></tr>
+      <tr><td><strong>SQLite 3 / MySQL</strong></td><td>Banco de dados relacional real (<code>ecobairro.db</code>) e script DDL/DML (<code>ecobairro.sql</code>)</td></tr>
+      <tr><td><strong>Git &amp; GitHub</strong></td><td>Controle de versão distribuído e hospedagem pública do código-fonte</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Instruções de Execução e Testes</h3>
+  <pre>git clone &lt;URL_DO_REPOSITORIO_GITHUB&gt;
+cd ecobairro-mvp
+python server.py                    # Inicia aplicação em http://127.0.0.1:8000
+python database/verificar_banco.py  # Exibe registros das 6 tabelas SQLite
+python -m unittest tests/test_mvp.py -v  # Executa testes automatizados</pre>
+
+  <p><strong>Contas de demonstração (senha padrão: <code>123456</code>):</strong>
+    Morador: <code>mariana.silva@email.com</code> |
+    Coletor: <code>coleta@ecobairro.org.br</code> |
+    Gestor: <code>gestor@ecobairro.gov.br</code>.
+  </p>
+
+  <h2>Evidências Obrigatórias (Anexar Prints Abaixo)</h2>
+  <div class="evidence-box">
+    <p><strong>1. Captura do Banco de Dados com Registros:</strong> (anexar print da aba <em>Banco SQL</em> ou do comando <code>python database/verificar_banco.py</code>)</p>
+    <p><strong>2. Captura da Interface Funcional:</strong> (anexar print do Painel, Fila FIFO e Relatórios em <code>http://127.0.0.1:8000</code>)</p>
+    <p><strong>3. Histórico de Commits e Link do GitHub:</strong> (anexar print da aba <em>Commits</em> no GitHub ou do comando <code>git log --oneline</code>)</p>
+  </div>
+
+  <div class="footer-note">
+    <span>Projetos e Práticas de Extensão II — Atividade Prática 3 (MVP Funcional — EcoBairro)</span>
+    <span>Aluno: Luciano Henriques</span>
+  </div>
+</body>
+</html>
