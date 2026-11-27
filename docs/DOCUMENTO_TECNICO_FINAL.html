@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documento Técnico Final — Projeto EcoBairro v1.0</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1f2933;
+      line-height: 1.48;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+    }
+    .header-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 23px; color: #111827; margin: 4px 0; }
+    .subtitle {
+      color: #52606d;
+      font-size: 12.5px;
+      border-bottom: 2px solid #0f5132;
+      padding-bottom: 9px;
+      margin-bottom: 16px;
+    }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 11px 15px;
+      margin: 12px 0 18px;
+      font-size: 12.5px;
+    }
+    .callout strong.label {
+      display: block;
+      color: #0f5132;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    h2 {
+      font-size: 16.5px;
+      color: #0f5132;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #d9e2ec;
+      padding-bottom: 4px;
+    }
+    h3 { font-size: 13.5px; color: #0a3622; margin-top: 12px; margin-bottom: 5px; }
+    p, li { font-size: 12.5px; }
+    ul, ol { padding-left: 19px; margin-bottom: 8px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 12px;
+      page-break-inside: avoid;
+    }
+    th { background: #0f5132; color: #fff; text-align: left; padding: 7px 9px; }
+    td { border: 1px solid #d9e2ec; padding: 6px 9px; vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    code {
+      background: #edf2f7;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+    }
+    .diagram-box {
+      border: 1px solid #d9e2ec;
+      background: #fbfdfb;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    .algo-card {
+      border: 1px solid #d9e2ec;
+      border-left: 4px solid #15803d;
+      border-radius: 7px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #fcfdfd;
+      page-break-inside: avoid;
+    }
+    .algo-card h3 { margin-top: 0; }
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 9px;
+      border-top: 1px solid #d9e2ec;
+      font-size: 11px;
+      color: #616e7c;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="header-meta">Projetos e Práticas de Extensão II • Análise e Desenvolvimento de Sistemas (Unidade IV — Entrega Final)</div>
+  <h1>Documento Técnico Final — Projeto EcoBairro (v1.0)</h1>
+  <div class="subtitle">Arquitetura da Solução, Tecnologias Utilizadas, Banco de Dados Relacional (DER / 3FN) e Principais Algoritmos</div>
+
+  <div class="callout">
+    <strong class="label">Identificação da Solução</strong>
+    <strong>Sistema:</strong> EcoBairro — Plataforma de Coleta Seletiva e Descarte Sustentável (Versão 1.0 Final)<br />
+    <strong>Autor:</strong> Luciano Henriques &nbsp;|&nbsp;
+    <strong>Repositório GitHub:</strong> <a href="https://github.com/lucianohenriques/ecobairro-mvp">https://github.com/lucianohenriques/ecobairro-mvp</a>
+  </div>
+
+  <h2>2.1 Arquitetura da Solução</h2>
+  <p>O <strong>EcoBairro v1.0</strong> foi estruturado sob uma <strong>arquitetura cliente-servidor em 3 camadas</strong> (Apresentação, Aplicação/API REST e Persistência Relacional), promovendo separação clara de responsabilidades, validação centralizada no servidor e execução portátil em qualquer máquina com Python 3.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitetura em 3 camadas do EcoBairro">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f5132"/>
+        </marker>
+      </defs>
+      <rect x="20" y="12" width="720" height="52" rx="8" fill="#e6f4ea" stroke="#0f5132" stroke-width="1.5"/>
+      <text x="380" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#0f5132">1. Interface Web (Apresentação — HTML5 + CSS3 + JavaScript ES6+)</text>
+      <text x="380" y="51" text-anchor="middle" font-size="11" fill="#334e68">index.html • css/style.css • js/app.js (7 telas + 3 modais + gráficos) • js/api.js (fetch + Bearer Token)</text>
+
+      <line x1="380" y1="64" x2="380" y2="86" stroke="#0f5132" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="530" y="79" font-size="10.5" fill="#52606d">HTTP / JSON (REST API)</text>
+
+      <rect x="20" y="88" width="720" height="54" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+      <text x="380" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#075985">2. API REST &amp; Regras de Negócio (Back-End — Python 3)</text>
+      <text x="380" y="127" text-anchor="middle" font-size="11" fill="#334e68">server.py (Rotas REST, RBAC, Regras RN01–RN08, Fila FIFO) • backend/db.py (PBKDF2-SHA256 + ContextManager)</text>
+
+      <line x1="380" y1="142" x2="380" y2="164" stroke="#0f5132" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="545" y="157" font-size="10.5" fill="#52606d">SQL Parametrizado (FK ON)</text>
+
+      <rect x="20" y="166" width="720" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="380" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">3. Persistência Relacional (Banco de Dados SQLite 3 / Script MySQL 8+)</text>
+      <text x="380" y="203" text-anchor="middle" font-size="11" fill="#334e68">database/ecobairro.db (6 tabelas normalizadas 3FN) • ecobairro_sqlite.sql • ecobairro.sql</text>
+    </svg>
+  </div>
+
+  <ul>
+    <li><strong>Como os dados são enviados:</strong> Os formulários e filtros do Front-End são capturados em <code>js/app.js</code> e enviados por <code>js/api.js</code> como payloads JSON via API <code>fetch</code>, acompanhados do cabeçalho <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+    <li><strong>Como são processados:</strong> O servidor <code>server.py</code> valida sessão (<code>RN04</code>), perfil de acesso (<code>RN06</code>), regras de domínio (<code>RN01</code>–<code>RN08</code>), criptografa senhas com <strong>PBKDF2-HMAC-SHA256</strong> (100.000 iterações + salt) e executa ordenação FIFO e agregações gerenciais.</li>
+    <li><strong>Como são armazenados:</strong> O módulo <code>backend/db.py</code> executa consultas SQL parametrizadas contra <code>database/ecobairro.db</code> com chaves estrangeiras ativas (<code>PRAGMA foreign_keys = ON</code>) e controle transacional atômico (<code>commit</code>/<code>rollback</code>).</li>
+  </ul>
+
+  <h2>2.2 Tecnologias Utilizadas</h2>
+  <table>
+    <thead>
+      <tr><th style="width:165px;">Tecnologia</th><th style="width:120px;">Camada</th><th>Finalidade no Sistema</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>HTML5</strong></td><td>Front-End</td><td>Estrutura semântica das 7 telas SPA, formulários, tabelas, modais e favicon SVG</td></tr>
+      <tr><td><strong>CSS3</strong></td><td>Front-End</td><td>Layout responsivo (Grid/Flexbox), identidade verde EcoBairro e gráficos de barras horizontais</td></tr>
+      <tr><td><strong>JavaScript (ES6+)</strong></td><td>Front-End</td><td>Controle de interface, consumo da API REST (<code>fetch</code>), filtros dinâmicos e exportação CSV</td></tr>
+      <tr><td><strong>Python 3 (stdlib)</strong></td><td>Back-End</td><td>Servidor HTTP multithread (<code>ThreadingHTTPServer</code>), API REST e hash <code>PBKDF2-SHA256</code></td></tr>
+      <tr><td><strong>SQLite 3 / MySQL</strong></td><td>Banco de Dados</td><td>Persistência relacional real (<code>ecobairro.db</code>) e script SQL compatível com MySQL 8+ (<code>ecobairro.sql</code>)</td></tr>
+      <tr><td><strong>unittest (Python)</strong></td><td>Qualidade</td><td>Suíte automatizada de 12 casos de teste ponta a ponta (<code>tests/test_mvp.py</code>)</td></tr>
+      <tr><td><strong>Git &amp; GitHub</strong></td><td>DevOps / Versão</td><td>Controle de versão incremental e hospedagem pública do código-fonte e documentação</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.3 Estrutura do Banco de Dados</h2>
+  <p>O esquema relacional está normalizado na <strong>3ª Forma Normal (3FN)</strong>, implementando integralmente as 5 tabelas definidas na Atividade Prática 2 acrescidas da tabela <code>ecoponto</code> para suportar os requisitos RF06 e RF09 da Atividade 1.</p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DER Final do Banco de Dados EcoBairro">
+      <!-- USUARIO -->
+      <rect x="12" y="14" width="185" height="122" rx="6" fill="#fff" stroke="#0f5132" stroke-width="1.5"/>
+      <rect x="12" y="14" width="185" height="24" rx="6" fill="#0f5132"/>
+      <text x="104" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">USUARIO</text>
+      <text x="20" y="52" font-size="10" fill="#1f2933"><tspan font-weight="700">PK</tspan> id_usuario</text>
+      <text x="20" y="66" font-size="10" fill="#1f2933">UK cpf_cnpj | UK email</text>
+      <text x="20" y="80" font-size="10" fill="#1f2933">nome, telefone, bairro</text>
+      <text x="20" y="94" font-size="10" fill="#1f2933">endereco, data_cadastro</text>
+      <text x="20" y="108" font-size="10" fill="#1f2933">perfil (MORADOR/COLETOR/GESTOR)</text>
+      <text x="20" y="122" font-size="10" fill="#1f2933">senha_hash (PBKDF2)</text>
+
+      <!-- SOLICITACAO_COLETA -->
+      <rect x="268" y="14" width="210" height="122" rx="6" fill="#fff" stroke="#0f5132" stroke-width="1.5"/>
+      <rect x="268" y="14" width="210" height="24" rx="6" fill="#0f5132"/>
+      <text x="373" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">SOLICITACAO_COLETA</text>
+      <text x="276" y="52" font-size="10" fill="#1f2933"><tspan font-weight="700">PK</tspan> id_solicitacao</text>
+      <text x="276" y="66" font-size="10" fill="#075985"><tspan font-weight="700">FK</tspan> id_usuario → USUARIO</text>
+      <text x="276" y="80" font-size="10" fill="#075985"><tspan font-weight="700">FK</tspan> id_categoria → CATEGORIA</text>
+      <text x="276" y="94" font-size="10" fill="#1f2933">descricao_itens, quantidade_estimada</text>
+      <text x="276" y="108" font-size="10" fill="#1f2933">endereco_coleta, data_solicitacao</text>
+      <text x="276" y="122" font-size="10" fill="#1f2933">status (PENDENTE..CANCELADA)</text>
+
+      <!-- CATEGORIA_RESIDUO -->
+      <rect x="550" y="14" width="198" height="84" rx="6" fill="#fff" stroke="#0f5132" stroke-width="1.5"/>
+      <rect x="550" y="14" width="198" height="24" rx="6" fill="#0f5132"/>
+      <text x="649" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">CATEGORIA_RESIDUO</text>
+      <text x="558" y="52" font-size="10" fill="#1f2933"><tspan font-weight="700">PK</tspan> id_categoria</text>
+      <text x="558" y="68" font-size="10" fill="#1f2933">UK nome_categoria</text>
+      <text x="558" y="84" font-size="10" fill="#1f2933">orientacao_descarte</text>
+
+      <!-- ATENDIMENTO_COLETA -->
+      <rect x="12" y="156" width="225" height="86" rx="6" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+      <rect x="12" y="156" width="225" height="22" rx="6" fill="#15803d"/>
+      <text x="124" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ATENDIMENTO_COLETA</text>
+      <text x="20" y="191" font-size="10" fill="#1f2933"><tspan font-weight="700">PK</tspan> id_atendimento | <tspan font-weight="700" fill="#075985">FK UK</tspan> id_solicitacao</text>
+      <text x="20" y="206" font-size="10" fill="#075985"><tspan font-weight="700">FK</tspan> id_coletor → USUARIO</text>
+      <text x="20" y="220" font-size="10" fill="#1f2933">data_agendada, data_conclusao</text>
+      <text x="20" y="234" font-size="10" fill="#1f2933">peso_coletado_kg, observacao_coletor</text>
+
+      <!-- AVALIACAO -->
+      <rect x="278" y="156" width="210" height="86" rx="6" fill="#fff" stroke="#15803d" stroke-width="1.5"/>
+      <rect x="278" y="156" width="210" height="22" rx="6" fill="#15803d"/>
+      <text x="383" y="171" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">AVALIACAO</text>
+      <text x="286" y="191" font-size="10" fill="#1f2933"><tspan font-weight="700">PK</tspan> id_avaliacao</text>
+      <text x="286" y="206" font-size="10" fill="#075985"><tspan font-weight="700">FK UK</tspan> id_solicitacao</text>
+      <text x="286" y="220" font-size="10" fill="#1f2933">nota (CHECK 1..5), comentario</text>
+      <text x="286" y="234" font-size="10" fill="#1f2933">data_avaliacao</text>
+
+      <!-- ECOPONTO -->
+      <rect x="550" y="138" width="198" height="104" rx="6" fill="#fff" stroke="#0284c7" stroke-width="1.5"/>
+      <rect x="550" y="138" width="198" height="22" rx="6" fill="#0284c7"/>
+      <text x="649" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">ECOPONTO (RF06 / RF09)</text>
+      <text x="558" y="173" font-size="10" fill="#1f2933"><tspan font-weight="700">PK</tspan> id_ecoponto</text>
+      <text x="558" y="188" font-size="10" fill="#1f2933">nome, bairro, endereco</text>
+      <text x="558" y="203" font-size="10" fill="#1f2933">materiais_aceitos</text>
+      <text x="558" y="218" font-size="10" fill="#1f2933">horario_funcionamento</text>
+      <text x="558" y="233" font-size="10" fill="#1f2933">ativo (0/1)</text>
+
+      <!-- Linhas de Relacionamento -->
+      <line x1="197" y1="62" x2="268" y2="62" stroke="#0f5132" stroke-width="1.5"/>
+      <text x="232" y="56" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5132">1 : N</text>
+      <line x1="478" y1="56" x2="550" y2="56" stroke="#0f5132" stroke-width="1.5"/>
+      <text x="514" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f5132">N : 1</text>
+      <line x1="95" y1="136" x2="95" y2="156" stroke="#15803d" stroke-width="1.5"/>
+      <text x="116" y="149" font-size="9" font-weight="700" fill="#15803d">1:N atende</text>
+      <line x1="305" y1="136" x2="237" y2="168" stroke="#15803d" stroke-width="1.5"/>
+      <text x="257" y="149" font-size="9" font-weight="700" fill="#15803d">1:1</text>
+      <line x1="383" y1="136" x2="383" y2="156" stroke="#15803d" stroke-width="1.5"/>
+      <text x="412" y="149" font-size="9" font-weight="700" fill="#15803d">1:1 avalia</text>
+    </svg>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Tabela</th><th>Chaves &amp; Restrições</th><th>Como Atende aos Requisitos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>usuario</code></td><td>PK <code>id_usuario</code>; UK <code>cpf_cnpj</code>, <code>email</code>; CHECK <code>perfil</code></td><td>Cadastro, autenticação segura com PBKDF2 e controle por perfil (RF01, RF02, RNF01)</td></tr>
+      <tr><td><code>categoria_residuo</code></td><td>PK <code>id_categoria</code>; UK <code>nome_categoria</code></td><td>Classifica resíduos e orienta o morador no descarte correto (RF03)</td></tr>
+      <tr><td><code>solicitacao_coleta</code></td><td>PK <code>id_solicitacao</code>; FK <code>id_usuario</code>, <code>id_categoria</code>; CHECK <code>status</code></td><td>Gerencia protocolos, histórico filtrado e fila FIFO por bairro (RF03, RF04, RF05, RF08)</td></tr>
+      <tr><td><code>atendimento_coleta</code></td><td>PK <code>id_atendimento</code>; FK UK <code>id_solicitacao</code>; FK <code>id_coletor</code></td><td>Registra agendamento, coletor responsável, data de conclusão e peso aferido (RF05, RF10)</td></tr>
+      <tr><td><code>avaliacao</code></td><td>PK <code>id_avaliacao</code>; FK UK <code>id_solicitacao</code>; CHECK <code>nota 1..5</code></td><td>Garante avaliação única do morador após a coleta concluída (RN08)</td></tr>
+      <tr><td><code>ecoponto</code></td><td>PK <code>id_ecoponto</code>; CHECK <code>ativo IN (0,1)</code></td><td>Consulta pública de pontos de entrega voluntária e CRUD do Gestor (RF06, RF09)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.4 Principais Algoritmos Implementados</h2>
+
+  <div class="algo-card">
+    <h3>Algoritmo 1 — Cadastro e Validação de Usuário (<code>POST /api/auth/register</code>)</h3>
+    <p><strong>Objetivo:</strong> Registrar novos usuários garantindo integridade cadastral e proteção de credenciais.<br />
+    <strong>Entrada:</strong> Nome, CPF/CNPJ, e-mail, telefone, bairro, endereço, perfil e senha.<br />
+    <strong>Processamento:</strong> Valida campos obrigatórios, e-mail por regex, dígitos de CPF/CNPJ e senha ≥ 6 caracteres (<code>RN02</code>); checa unicidade no banco (<code>RN01</code>); gera hash <code>PBKDF2-HMAC-SHA256</code>; executa <code>INSERT INTO usuario</code> e gera token de sessão.<br />
+    <strong>Resultado esperado:</strong> Usuário gravado no SQLite (HTTP 201) ou rejeição clara indicando a regra violada.</p>
+  </div>
+
+  <div class="algo-card">
+    <h3>Algoritmo 2 — Registro de Solicitação de Coleta (<code>POST /api/solicitacoes</code>)</h3>
+    <p><strong>Objetivo:</strong> Permitir que moradores autenticados registrem pedidos de recolhimento com protocolo único.<br />
+    <strong>Entrada:</strong> Token de sessão, categoria, descrição dos itens, quantidade estimada e endereço de retirada.<br />
+    <strong>Processamento:</strong> Valida sessão ativa (<code>RN04</code>), verifica campos obrigatórios (<code>RN02</code>) e existência da categoria, define <code>status = 'PENDENTE'</code> e persiste via <code>INSERT INTO solicitacao_coleta</code>.<br />
+    <strong>Resultado esperado:</strong> Protocolo numérico <code>#</code> criado e exibido em tempo real na fila do bairro.</p>
+  </div>
+
+  <div class="algo-card">
+    <h3>Algoritmo 3 — Fila de Atendimento FIFO por Bairro (<code>/api/solicitacoes?modo=fila</code>, <code>/agendar</code>, <code>/concluir</code>)</h3>
+    <p><strong>Objetivo:</strong> Organizar os pedidos pendentes por ordem de chegada (<em>First In, First Out</em>) e controlar todo o atendimento.<br />
+    <strong>Entrada:</strong> Token (Coletor/Gestor), filtro de bairro, ação (Agendar, Em Rota, Concluir), data agendada, peso real (kg) e observação.<br />
+    <strong>Processamento:</strong> Valida perfil (<code>RN06</code>); ordena solicitações ativas via <code>ORDER BY data_solicitacao ASC</code>; valida transições de estado (<code>RN05</code>) e peso &gt; 0 (<code>RN07</code>); grava <code>atendimento_coleta</code> e atualiza <code>solicitacao_coleta</code>.<br />
+    <strong>Resultado esperado:</strong> Rota otimizada sem esquecimento de pedidos antigos e notificação de status no painel do morador (RF07).</p>
+  </div>
+
+  <div class="algo-card">
+    <h3>Algoritmo 4 — Consulta Filtrada e Relatórios Gerenciais (<code>/api/solicitacoes</code> e <code>/api/relatorios</code>)</h3>
+    <p><strong>Objetivo:</strong> Fornecer histórico pesquisável aos usuários e indicadores ambientais consolidados aos gestores.<br />
+    <strong>Entrada:</strong> Token de sessão, texto de busca, bairro, categoria e status.<br />
+    <strong>Processamento:</strong> Aplica isolamento de dados por perfil; executa <code>JOIN</code> entre as 5 tabelas centrais; calcula agregações SQL (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>GROUP BY</code>) para alimentar KPIs, gráficos de barras e exportação CSV (RF10).<br />
+    <strong>Resultado esperado:</strong> Consultas rápidas (&lt; 2s, RNF03) e relatórios gerenciais prontos para políticas públicas.</p>
+  </div>
+
+  <div class="footer-note">
+    <span>Projetos e Práticas de Extensão II — Documento Técnico Final (EcoBairro v1.0)</span>
+    <span>Aluno: Luciano Henriques</span>
+  </div>
+</body>
+</html>

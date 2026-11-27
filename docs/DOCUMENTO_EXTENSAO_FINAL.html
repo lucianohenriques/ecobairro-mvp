@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documento de Extensão e Validação — Projeto EcoBairro v1.0</title>
+  <style>
+    @page { size: A4; margin: 16mm 15mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1f2933;
+      line-height: 1.48;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fff;
+    }
+    .header-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      text-transform: uppercase;
+    }
+    h1 { font-size: 23px; color: #111827; margin: 4px 0; }
+    .subtitle {
+      color: #52606d;
+      font-size: 12.5px;
+      border-bottom: 2px solid #0f5132;
+      padding-bottom: 9px;
+      margin-bottom: 16px;
+    }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #15803d;
+      padding: 11px 15px;
+      margin: 12px 0 18px;
+      font-size: 12.5px;
+    }
+    .callout strong.label {
+      display: block;
+      color: #0f5132;
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    h2 {
+      font-size: 16.5px;
+      color: #0f5132;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #d9e2ec;
+      padding-bottom: 4px;
+    }
+    h3 { font-size: 13.5px; color: #0a3622; margin-top: 12px; margin-bottom: 5px; }
+    p, li { font-size: 12.5px; }
+    ul, ol { padding-left: 19px; margin-bottom: 8px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 11.5px;
+    }
+    th { background: #0f5132; color: #fff; text-align: left; padding: 6px 8px; }
+    td { border: 1px solid #d9e2ec; padding: 6px 8px; vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .ok-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+    }
+    .impact-card {
+      border: 1px solid #d9e2ec;
+      border-top: 4px solid #15803d;
+      border-radius: 7px;
+      padding: 10px 12px;
+      background: #fbfdfb;
+    }
+    .impact-card h3 { margin: 0 0 4px; font-size: 13px; }
+    .impact-card p { margin: 0; font-size: 12px; }
+    .evidence-box {
+      border: 1px solid #d9e2ec;
+      background: #fafdfb;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .evidence-box figure { margin: 0; }
+    .evidence-box figcaption {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f5132;
+      margin-bottom: 6px;
+    }
+    .evidence-box img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      display: block;
+    }
+    .survey-box {
+      background: #eff6ff;
+      border-left: 4px solid #0284c7;
+      padding: 11px 14px;
+      border-radius: 6px;
+      margin-top: 12px;
+      page-break-inside: avoid;
+    }
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 9px;
+      border-top: 1px solid #d9e2ec;
+      font-size: 11px;
+      color: #616e7c;
+      display: flex;
+      justify-content: space-between;
+    }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="header-meta">Projetos e Práticas de Extensão II • Análise e Desenvolvimento de Sistemas (Unidade IV — Entrega Final)</div>
+  <h1>Documento de Extensão e Validação — Projeto EcoBairro (v1.0)</h1>
+  <div class="subtitle">Problema Social, Público Beneficiado, Impacto Esperado e Evidências Reais de Validação da Solução</div>
+
+  <div class="callout">
+    <strong class="label">Propósito Extensionista</strong>
+    O projeto <strong>EcoBairro</strong> aplica Engenharia de Software, Banco de Dados e Desenvolvimento Web para transformar a gestão comunitária da coleta seletiva, conectando moradores, cooperativas de catadores e gestão ambiental municipal.
+  </div>
+
+  <h2>2.5 Problema Social Identificado</h2>
+  <p><strong>Situação observada:</strong> Moradores de bairros urbanos enfrentam dificuldades constantes para descartar corretamente materiais recicláveis em grande volume, resíduos eletrônicos, óleo de cozinha usado e móveis inservíveis. Mesmo com cooperativas atuantes na região, falta um canal digital unificado que informe dias de recolhimento, oriente a separação e permita agendar retiradas.</p>
+  <ul>
+    <li><strong>Dificuldades encontradas:</strong> ausência de canal de solicitação acessível ao cidadão, desconhecimento dos ecopontos próximos, rotas de coleta sem priorização por bairro e falta de indicadores confiáveis para a gestão pública.</li>
+    <li><strong>Consequências sociais e ambientais:</strong> descarte irregular em calçadas e terrenos baldios, proliferação de vetores de doenças, entupimento de bueiros, perda de renda pelos trabalhadores da reciclagem (que perdem matéria-prima limpa) e aumento dos custos municipais de limpeza urbana.</li>
+  </ul>
+
+  <h2>2.6 Público Beneficiado</h2>
+  <p>Projeção de alcance social direto para a implantação piloto em <strong>3 bairros urbanos</strong> (<em>Centro</em>, <em>Jardim Primavera</em> e <em>Vila Nova</em>):</p>
+  <table>
+    <thead>
+      <tr><th>Público Beneficiado</th><th style="width:140px;">Estimativa (Piloto)</th><th>Perfil dos Usuários</th><th>Necessidades Atendidas</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Moradores e Famílias</strong></td>
+        <td>~1.500 a 3.000 pessoas (~500–1.000 lares)</td>
+        <td>Residentes dos bairros atendidos, incluindo pessoas com baixa familiaridade digital</td>
+        <td>Agendar coletas em &lt; 2 min, ler orientações de descarte, localizar ecopontos e acompanhar status</td>
+      </tr>
+      <tr>
+        <td><strong>Cooperativas e Coletores</strong></td>
+        <td>1 a 3 cooperativas (~15–40 trabalhadores)</td>
+        <td>Equipes de recolhimento seletivo e coordenação de rotas</td>
+        <td>Atender demandas organizadas por bairro em fila FIFO, registrar atendimentos e peso real coletado</td>
+      </tr>
+      <tr>
+        <td><strong>Gestores Públicos</strong></td>
+        <td>1 secretaria (~5–10 gestores técnicos)</td>
+        <td>Equipes municipais de Meio Ambiente e Limpeza Urbana</td>
+        <td>Gerenciar ecopontos, visualizar gráficos por bairro/categoria e exportar relatórios CSV</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.7 Impacto Esperado</h2>
+  <div class="impact-grid">
+    <div class="impact-card">
+      <h3>1. Sustentabilidade Ambiental</h3>
+      <p>Redução do descarte irregular em vias públicas e meta de aumento ≥ 30% na coleta seletiva organizada nos primeiros 6 meses, desviando recicláveis e eletrônicos de aterros.</p>
+    </div>
+    <div class="impact-card">
+      <h3>2. Geração de Renda &amp; Logística</h3>
+      <p>Agrupamento de solicitações por bairro em ordem FIFO reduz trajetos vazios das cooperativas e eleva a qualidade da matéria-prima reciclável coletada.</p>
+    </div>
+    <div class="impact-card">
+      <h3>3. Transparência &amp; Governança</h3>
+      <p>Rastreabilidade total do status (Pendente → Agendada → Em Rota → Coletada), notificações ao morador (RF07), avaliação 1–5 ★ e indicadores gerenciais.</p>
+    </div>
+    <div class="impact-card">
+      <h3>4. Inclusão Digital</h3>
+      <p>Aplicação web leve, gratuita e responsiva (<em>mobile-first</em>), desenhada para rodar bem até em smartphones simples e computadores de baixo custo.</p>
+    </div>
+  </div>
+
+  <h2>2.8 Evidências da Validação da Solução</h2>
+  <p>A validação do <strong>EcoBairro v1.0</strong> foi conduzida mediante execução real de <strong>12 Casos de Teste Formais (TC01 a TC12)</strong> cobrindo todas as jornadas dos 3 perfis (Morador, Coletor e Gestor), testes automatizados contra a API REST e banco SQLite real (<code>tests/test_mvp.py</code>) e inspeção funcional em navegador desktop (<code>1366×900</code>) sem erros de console.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:48px;">ID</th><th style="width:125px;">Perfil / Req.</th><th>Cenário Testado</th><th>Resultado Obtido</th><th style="width:82px;">Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>TC01</strong></td><td>Visitante (RF06/RN04)</td><td>Bloqueio de rota protegida sem login e acesso público a Ecopontos</td><td>HTTP 401 (RN04) na rota privada; 200 nos Ecopontos</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC02</strong></td><td>Cadastro (RF01/RN02)</td><td>Envio de campos obrigatórios vazios e CPF inválido (<code>12345</code>)</td><td>HTTP 400 com mensagem específica da RN02</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC03</strong></td><td>Cadastro (RF01/RN01)</td><td>Tentativa de cadastro com e-mail ou CPF já cadastrado</td><td>HTTP 409 bloqueando duplicidade (RN01)</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC04</strong></td><td>Morador (RF02/RN03)</td><td>Novo cadastro com hash PBKDF2, login inválido e login válido</td><td>201 cadastro, 401 senha incorreta, 200 login válido</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC05</strong></td><td>Morador (RF03/Alg.2)</td><td>Abertura de solicitação de coleta de Vidro</td><td>Protocolo <code>#</code> gerado com status inicial <code>PENDENTE</code></td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC06</strong></td><td>Morador (RF04/RN06)</td><td>Isolamento do histórico e bloqueio de ações de Coletor/Gestor</td><td>Exibe só pedidos próprios; HTTP 403 nas ações restritas</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC07</strong></td><td>Coletor (RF08/Alg.3)</td><td>Carregamento da Fila FIFO por bairro (<code>?modo=fila</code>)</td><td>Solicitações retornadas em ordem crescente (mais antigas primeiro)</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC08</strong></td><td>Coletor (RF05/RN05)</td><td>Bloqueio de salto de estado + ciclo completo até <code>COLETADA</code></td><td>Salto bloqueado (RN05); ciclo <code>PENDENTE→COLETADA</code> OK</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC09</strong></td><td>Coletor (RN07)</td><td>Tentativa de concluir coleta com peso <code>0</code> ou <code>-3.5 kg</code></td><td>HTTP 400 recusando peso zerado/negativo (RN07)</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC10</strong></td><td>Morador (RN05/RN06)</td><td>Cancelamento de pedido <code>PENDENTE</code> vs. pedido <code>AGENDADA</code></td><td><code>PENDENTE</code> cancelada (200); <code>AGENDADA</code> bloqueada (400)</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC11</strong></td><td>Morador (RN08)</td><td>Avaliação pré-coleta, 1ª avaliação pós-coleta e reavaliação</td><td>400 antes da coleta, 201 na 1ª nota, 409 na duplicada</td><td><span class="ok-pill">APROVADO</span></td></tr>
+      <tr><td><strong>TC12</strong></td><td>Gestor (RF09/RF10)</td><td>CRUD completo de Ecopontos + Relatórios + Inspeção SQLite</td><td>INSERT/UPDATE/DELETE reais e 6 tabelas validadas</td><td><span class="ok-pill">APROVADO</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Evidência 1 — Execução Real dos 12 Casos de Teste Automatizados (12/12 OK) e Verificação do SQLite</figcaption>
+      <img src="evidencias/07-testes-automatizados.png" alt="Execução dos 12 testes automatizados" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Evidência 2 — Painel Principal com KPIs e Notificações de Andamento (RF07)</figcaption>
+      <img src="evidencias/02-painel-dashboard.png" alt="Painel Principal EcoBairro" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Evidência 3 — Fila de Atendimento FIFO por Bairro (Algoritmo 3 / RF08)</figcaption>
+      <img src="evidencias/03-fila-fifo-coletas.png" alt="Fila FIFO por Bairro" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Evidência 4 — Relatórios Gerenciais v1.0 com Gráficos de Barras e Exportação CSV (RF10)</figcaption>
+      <img src="evidencias/04-relatorios-gerenciais.png" alt="Relatórios Gerenciais v1.0" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Evidência 5 — Gestão e Consulta de Ecopontos (RF06 e RF09)</figcaption>
+      <img src="evidencias/08-ecopontos-gestao.png" alt="Tela de Ecopontos" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Evidência 6 — Banco de Dados SQLite Real (ecobairro.db) com todas as 6 Tabelas Populadas</figcaption>
+      <img src="evidencias/05-banco-sql-completo.png" alt="Banco SQLite 6 tabelas" />
+    </figure>
+  </div>
+
+  <div class="survey-box">
+    <h3>Instrumento Preparado para Validação Contínua em Campo (Implantação Piloto)</h3>
+    <p>Para coleta de percepção da comunidade na fase de uso piloto em campo, o projeto disponibiliza um questionário objetivo (escala de 1 a 5): (1) facilidade de agendamento da coleta; (2) utilidade das orientações de descarte; (3) clareza das notificações de status; (4) facilidade para localizar ecopontos; e (5) campo aberto de sugestões de melhoria.</p>
+  </div>
+
+  <div class="footer-note">
+    <span>Projetos e Práticas de Extensão II — Documento de Extensão e Validação (EcoBairro v1.0)</span>
+    <span>Aluno: Luciano Henriques</span>
+  </div>
+</body>
+</html>

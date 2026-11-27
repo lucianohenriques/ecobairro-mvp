@@ -1,8 +1,14 @@
-# EcoBairro — Plataforma de Coleta Seletiva e Descarte Sustentável (MVP)
+# EcoBairro — Plataforma de Coleta Seletiva e Descarte Sustentável (v1.0 Final)
 
 **Disciplina:** Projetos e Práticas de Extensão II — Análise e Desenvolvimento de Sistemas  
-**Etapa:** Atividade Prática 3 — Desenvolvimento do MVP Funcional  
+**Etapas Concluídas:** Atividade Prática 3 (MVP Funcional) & Atividade Final / Unidade IV (Versão 1.0 Final)  
 **Autor:** Luciano Henriques  
+
+### Documentos Finais (Entrega Unidade IV)
+- **Documento Técnico Final:** [PDF](docs/DOCUMENTO_TECNICO_FINAL.pdf) | [Markdown](docs/DOCUMENTO_TECNICO_FINAL.md)
+- **Documento de Extensão e Validação (12/12 Testes):** [PDF](docs/DOCUMENTO_EXTENSAO_FINAL.pdf) | [Markdown](docs/DOCUMENTO_EXTENSAO_FINAL.md)
+- **Apresentação Final (Slides PowerPoint):** [APRESENTACAO_FINAL_ECOBAIRRO.pptx](docs/APRESENTACAO_FINAL_ECOBAIRRO.pptx)
+- **Documentação da Atividade 3 (MVP):** [PDF](docs/DOCUMENTACAO_ATIVIDADE_3.pdf) | [Markdown](docs/DOCUMENTACAO_ATIVIDADE_3.md)
 
 ---
 
@@ -203,8 +209,14 @@ python -m unittest tests/test_mvp.py -v
 ### Fila de Atendimento FIFO por Bairro (Algoritmo 3)
 ![Fila FIFO](docs/evidencias/03-fila-fifo-coletas.png)
 
-### Relatórios Gerenciais (RF10 / HU05)
+### Relatórios Gerenciais v1.0 (Gráficos + Exportação CSV)
 ![Relatórios Gerenciais](docs/evidencias/04-relatorios-gerenciais.png)
+
+### Consulta e Gestão de Ecopontos (RF06 / RF09)
+![Ecopontos](docs/evidencias/08-ecopontos-gestao.png)
+
+### Validação Automatizada (12/12 Casos de Teste Aprovados)
+![Testes Automatizados](docs/evidencias/07-testes-automatizados.png)
 
 ### Verificação do Banco de Dados SQLite (6 Tabelas Populadas)
 ![Banco SQLite Completo](docs/evidencias/05-banco-sql-completo.png)
