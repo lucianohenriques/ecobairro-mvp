@@ -1,0 +1,19 @@
+# Sistema Operacional e IDEs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Arquivos temporários do SQLite
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+database/ecobairro.db
