@@ -145,10 +145,28 @@ Arquitetura em camadas conforme a Unidade III: **Usuário → Interface Web (HTM
 
 ---
 
-## Evidências Obrigatórias (Checklist para Anexo na Entrega)
+## Evidências Obrigatórias
 
 - [x] **Link do repositório GitHub:** `https://github.com/lucianohenriques/ecobairro-mvp`
-- [ ] **Captura 1 — Interface do Sistema:** print das telas principais em `http://127.0.0.1:8000` (Login/Cadastro, Painel com KPIs, Fila FIFO/Solicitações, Relatórios).
-- [ ] **Captura 2 — Banco de Dados com Registros:** print da aba **Banco SQL** no sistema ou da saída do comando `python database/verificar_banco.py` exibindo as 6 tabelas populadas.
-- [ ] **Captura 3 — Histórico de Commits:** print da página de commits no GitHub ou do comando `git log --oneline`.
-- [ ] **Captura 4 (Bônus) — Testes Automatizados:** print da execução de `python -m unittest tests/test_mvp.py -v` com todos os testes passando (`OK`).
+- [x] **Captura do Banco de Dados com Registros:** anexada abaixo (`evidencias/05-banco-sql-completo.png`, `05a` e `05b`).
+- [x] **Capturas da Interface Funcional:** anexadas abaixo (`evidencias/01` a `04`).
+- [x] **Histórico de Commits no GitHub:** anexado abaixo (`evidencias/06-github-commits.png`).
+
+### Evidência 1 — Tela de Acesso e Cadastro (RF01, RF02, RN01–RN03)
+![Tela de Login e Cadastro do EcoBairro](evidencias/01-login-cadastro.png)
+
+### Evidência 2 — Painel Inicial com KPIs e Notificações de Andamento (RF07)
+![Painel Geral do EcoBairro](evidencias/02-painel-dashboard.png)
+
+### Evidência 3 — Consulta e Fila de Atendimento FIFO por Bairro (RF04, RF05, RF08 / Algoritmo 3)
+![Fila FIFO de Solicitações](evidencias/03-fila-fifo-coletas.png)
+
+### Evidência 4 — Relatórios Gerenciais por Bairro e Categoria com Exportação CSV (RF10 / HU05)
+![Relatórios Gerenciais](evidencias/04-relatorios-gerenciais.png)
+
+### Evidência 5 — Verificação do Banco de Dados SQLite Real (6 Tabelas Populadas)
+![Banco SQLite - Parte 1 (USUARIO e CATEGORIA_RESIDUO)](evidencias/05a-banco-sql-parte1.png)
+![Banco SQLite - Parte 2 (SOLICITACAO_COLETA, ATENDIMENTO_COLETA, AVALIACAO e ECOPONTO)](evidencias/05b-banco-sql-parte2.png)
+
+### Evidência 6 — Histórico de Commits Publicado no GitHub
+![Histórico de Commits no GitHub](evidencias/06-github-commits.png)

@@ -99,11 +99,29 @@
       font-size: 12px;
     }
     .evidence-box {
-      border: 1.5px dashed #15803d;
+      border: 1px solid #d9e2ec;
       background: #fafdfb;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 8px;
-      margin-top: 12px;
+      margin: 12px 0 16px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .evidence-box figure {
+      margin: 0;
+    }
+    .evidence-box figcaption {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f5132;
+      margin-bottom: 8px;
+    }
+    .evidence-box img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      display: block;
     }
     .footer-note {
       margin-top: 28px;
@@ -216,11 +234,55 @@ python -m unittest tests/test_mvp.py -v  # Executa testes automatizados</pre>
     Gestor: <code>gestor@ecobairro.gov.br</code>.
   </p>
 
-  <h2>Evidências Obrigatórias (Anexar Prints Abaixo)</h2>
+  <h2>Evidências Obrigatórias</h2>
+
   <div class="evidence-box">
-    <p><strong>1. Captura do Banco de Dados com Registros:</strong> (anexar print da aba <em>Banco SQL</em> ou do comando <code>python database/verificar_banco.py</code>)</p>
-    <p><strong>2. Captura da Interface Funcional:</strong> (anexar print do Painel, Fila FIFO e Relatórios em <code>http://127.0.0.1:8000</code>)</p>
-    <p><strong>3. Histórico de Commits e Link do GitHub:</strong> (anexar print da aba <em>Commits</em> no GitHub ou do comando <code>git log --oneline</code>)</p>
+    <figure>
+      <figcaption>Figura 1 — Tela de Acesso e Novo Cadastro com CPF/CNPJ e Contas Demo (RF01 / RF02 / RN01–RN03)</figcaption>
+      <img src="evidencias/01-login-cadastro.png" alt="Tela de Login e Cadastro do EcoBairro" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Figura 2 — Painel Principal com KPIs, Notificações de Andamento (RF07) e Solicitações Recentes</figcaption>
+      <img src="evidencias/02-painel-dashboard.png" alt="Painel Principal do EcoBairro" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Figura 3 — Consulta e Fila de Atendimento FIFO por Bairro (Algoritmo 3 / RF04, RF05, RF08)</figcaption>
+      <img src="evidencias/03-fila-fifo-coletas.png" alt="Fila FIFO de Solicitações" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Figura 4 — Relatórios Gerenciais por Bairro e Categoria com Exportação CSV (RF10 / HU05)</figcaption>
+      <img src="evidencias/04-relatorios-gerenciais.png" alt="Relatórios Gerenciais" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Figura 5A — Banco de Dados SQLite Real (ecobairro.db): Tabelas USUARIO (com hash PBKDF2) e CATEGORIA_RESIDUO</figcaption>
+      <img src="evidencias/05a-banco-sql-parte1.png" alt="Banco SQLite Parte 1" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Figura 5B — Banco de Dados SQLite Real (ecobairro.db): Tabelas SOLICITACAO_COLETA, ATENDIMENTO_COLETA, AVALIACAO e ECOPONTO</figcaption>
+      <img src="evidencias/05b-banco-sql-parte2.png" alt="Banco SQLite Parte 2" />
+    </figure>
+  </div>
+
+  <div class="evidence-box">
+    <figure>
+      <figcaption>Figura 6 — Histórico de Commits Publicado no GitHub (https://github.com/lucianohenriques/ecobairro-mvp)</figcaption>
+      <img src="evidencias/06-github-commits.png" alt="Histórico de Commits no GitHub" />
+    </figure>
   </div>
 
   <div class="footer-note">

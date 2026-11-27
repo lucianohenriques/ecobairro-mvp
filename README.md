@@ -189,3 +189,25 @@ Para validar automaticamente todas as regras de negócio (`RN01`–`RN08`), orde
 ```bash
 python -m unittest tests/test_mvp.py -v
 ```
+
+---
+
+## 8. Evidências do Sistema em Execução
+
+### Tela de Acesso e Cadastro
+![Login e Cadastro](docs/evidencias/01-login-cadastro.png)
+
+### Painel Geral (KPIs e Notificações RF07)
+![Painel Geral](docs/evidencias/02-painel-dashboard.png)
+
+### Fila de Atendimento FIFO por Bairro (Algoritmo 3)
+![Fila FIFO](docs/evidencias/03-fila-fifo-coletas.png)
+
+### Relatórios Gerenciais (RF10 / HU05)
+![Relatórios Gerenciais](docs/evidencias/04-relatorios-gerenciais.png)
+
+### Verificação do Banco de Dados SQLite (6 Tabelas Populadas)
+![Banco SQLite Completo](docs/evidencias/05-banco-sql-completo.png)
+
+### Histórico de Commits no GitHub
+![Histórico de Commits](docs/evidencias/06-github-commits.png)
