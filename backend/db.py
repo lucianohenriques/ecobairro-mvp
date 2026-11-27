@@ -5,12 +5,14 @@ Utiliza exclusivamente a biblioteca padrão do Python (sqlite3 + hashlib).
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import hmac
 import os
 import secrets
 import sqlite3
 from pathlib import Path
+from typing import Iterator
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_DIR = BASE_DIR / "database"
@@ -49,14 +51,21 @@ def verificar_senha(senha: str, senha_hash: str) -> bool:
         return False
 
 
-def get_connection(db_path: Path | None = None) -> sqlite3.Connection:
-    """Abre conexão SQLite com chaves estrangeiras habilitadas e acesso por nome de coluna."""
+@contextmanager
+def get_connection(db_path: Path | None = None) -> Iterator[sqlite3.Connection]:
+    """Abre conexão SQLite com chaves estrangeiras habilitadas e fecha ao sair do bloco."""
     target = db_path or DB_PATH
     target.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(target))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
-    return conn
+    try:
+        yield conn
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
 
 
 def _popular_seed(conn: sqlite3.Connection) -> None:
