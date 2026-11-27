@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EcoBairro — Coleta Seletiva e Descarte Sustentável</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5132'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%E2%99%BB%EF%B8%8F%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -45,7 +46,7 @@
     <section id="view-auth" class="view-section">
       <div class="hero-banner">
         <div>
-          <span class="hero-pill">MVP Funcional • API Python + SQLite 3</span>
+          <span class="hero-pill">Versão 1.0 Final • API Python + SQLite 3</span>
           <h2>Conectando moradores, cooperativas e gestão ambiental no seu bairro</h2>
           <p>
             Agende coletas seletivas domiciliares, acompanhe o andamento em tempo real,
@@ -399,7 +400,10 @@
               Indicadores consolidados por bairro, categoria de resíduo e satisfação dos moradores (RF10 / HU05).
             </p>
           </div>
-          <button id="btn-exportar-csv" class="btn btn-primary btn-sm">Exportar Relatório CSV</button>
+          <div class="header-actions">
+            <button id="btn-imprimir-relatorio" class="btn btn-outline btn-sm">Imprimir / PDF</button>
+            <button id="btn-exportar-csv" class="btn btn-primary btn-sm">Exportar Relatório CSV</button>
+          </div>
         </div>
 
         <div class="kpi-grid kpi-grid-4">
@@ -418,6 +422,17 @@
           <div class="kpi-card kpi-warning">
             <span class="kpi-label">Média das Avaliações</span>
             <strong id="rel-media" class="kpi-value">-</strong>
+          </div>
+        </div>
+
+        <div class="reports-charts-grid">
+          <div class="chart-box">
+            <h3>Distribuição de Solicitações por Bairro</h3>
+            <div id="rel-grafico-bairros" class="bar-chart"></div>
+          </div>
+          <div class="chart-box">
+            <h3>Distribuição de Solicitações por Categoria</h3>
+            <div id="rel-grafico-categorias" class="bar-chart"></div>
           </div>
         </div>
 
@@ -657,7 +672,7 @@
   <footer class="footer">
     <div class="container">
       <p>
-        EcoBairro MVP — Projetos e Práticas de Extensão II (ADS) | HTML5, CSS3, JavaScript, API Python &amp; Banco SQLite 3
+        EcoBairro v1.0 Final — Projetos e Práticas de Extensão II (ADS) | HTML5, CSS3, JavaScript, API Python &amp; Banco SQLite 3
       </p>
     </div>
   </footer>

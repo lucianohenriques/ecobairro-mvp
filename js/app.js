@@ -408,8 +408,9 @@ function configurarEventos() {
     }
   });
 
-  // Relatórios CSV
+  // Relatórios CSV e Impressão
   document.getElementById('btn-exportar-csv').addEventListener('click', exportarRelatorioCSV);
+  document.getElementById('btn-imprimir-relatorio').addEventListener('click', () => window.print());
 
   // Banco SQL
   document.getElementById('btn-refresh-db').addEventListener('click', renderizarInspecaoBanco);
@@ -808,6 +809,24 @@ async function renderizarRelatorios() {
         ? `${resumo.media_avaliacao} ★ (${resumo.total_avaliacoes})`
         : 'Sem notas';
 
+    renderizarGraficoBarras(
+      'rel-grafico-bairros',
+      por_bairro.map((b) => ({
+        rotulo: b.bairro,
+        valor: Number(b.total_solicitacoes) || 0,
+        detalhe: `${b.total_solicitacoes} sol. (${Number(b.peso_coletado_kg).toFixed(1).replace('.', ',')} kg)`,
+      }))
+    );
+
+    renderizarGraficoBarras(
+      'rel-grafico-categorias',
+      por_categoria.map((c) => ({
+        rotulo: c.nome_categoria,
+        valor: Number(c.total_solicitacoes) || 0,
+        detalhe: `${c.total_solicitacoes} sol. (${c.coletadas} colet.)`,
+      }))
+    );
+
     document.getElementById('rel-tabela-bairros').innerHTML = por_bairro
       .map(
         (b) => `
@@ -834,6 +853,27 @@ async function renderizarRelatorios() {
   } catch (err) {
     exibirFeedback(err.message, 'error');
   }
+}
+
+function renderizarGraficoBarras(elementId, itens) {
+  const container = document.getElementById(elementId);
+  if (!container) return;
+  const maximo = Math.max(1, ...itens.map((i) => i.valor));
+  container.innerHTML = itens
+    .map((item) => {
+      const pct = Math.round((item.valor / maximo) * 100);
+      return `
+        <div class="bar-row">
+          <div class="bar-row-label">
+            <span><strong>${escapeHtml(item.rotulo)}</strong></span>
+            <span>${escapeHtml(item.detalhe)}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+    })
+    .join('');
 }
 
 function exportarRelatorioCSV() {

@@ -245,7 +245,8 @@ class EcoBairroHandler(BaseHTTPRequestHandler):
         self._send_json(
             {
                 "status": "ok",
-                "aplicacao": "EcoBairro MVP",
+                "aplicacao": "EcoBairro v1.0 Final",
+                "versao": "1.0.0",
                 "banco": str(self.db_path.name),
                 "sqlite_versao": sqlite3.sqlite_version,
                 "solicitacoes_registradas": total_sol,
