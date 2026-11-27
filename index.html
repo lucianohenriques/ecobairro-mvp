@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoBairro — Coleta Seletiva e Descarte Sustentável</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" role="button" tabindex="0" id="brand-home">
+        <span class="brand-badge" aria-hidden="true">♻️</span>
+        <div>
+          <h1>EcoBairro</h1>
+          <small>Coleta Seletiva &amp; Descarte Sustentável</small>
+        </div>
+      </div>
+
+      <nav id="public-nav" class="nav-links">
+        <button class="nav-btn active" data-view="auth">Acesso / Cadastro</button>
+        <button class="nav-btn" data-view="ecopontos">Ecopontos (Público)</button>
+      </nav>
+
+      <nav id="main-nav" class="nav-links hidden">
+        <button class="nav-btn active" data-view="dashboard">Painel</button>
+        <button class="nav-btn" data-view="nova-solicitacao" id="nav-nova-solicitacao">Nova Coleta</button>
+        <button class="nav-btn" data-view="consultas" id="nav-consultas">Solicitações</button>
+        <button class="nav-btn" data-view="ecopontos">Ecopontos</button>
+        <button class="nav-btn" data-view="relatorios">Relatórios</button>
+        <button class="nav-btn" data-view="banco-dados">Banco SQL</button>
+      </nav>
+
+      <div id="user-session" class="user-session hidden">
+        <span id="user-greeting"></span>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="feedback-box" class="alert hidden" role="alert" aria-live="polite"></div>
+
+    <!-- TELA 1: LOGIN E CADASTRO DE USUÁRIO (RF01, RF02, Algoritmo 1) -->
+    <section id="view-auth" class="view-section">
+      <div class="hero-banner">
+        <div>
+          <span class="hero-pill">MVP Funcional • API Python + SQLite 3</span>
+          <h2>Conectando moradores, cooperativas e gestão ambiental no seu bairro</h2>
+          <p>
+            Agende coletas seletivas domiciliares, acompanhe o andamento em tempo real,
+            avalie os atendimentos e encontre ecopontos próximos.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline-light" data-goto="ecopontos">
+          Ver Ecopontos Próximos
+        </button>
+      </div>
+
+      <div class="auth-grid">
+        <div class="card">
+          <h2>Entrar no Sistema</h2>
+          <p class="subtitle">Acesse com seu e-mail e senha cadastrados (RF02 / RN03).</p>
+          <form id="form-login" novalidate>
+            <div class="form-group">
+              <label for="login-email">E-mail *</label>
+              <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required />
+            </div>
+            <div class="form-group">
+              <label for="login-senha">Senha *</label>
+              <input type="password" id="login-senha" placeholder="Digite sua senha" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Acessar Plataforma</button>
+          </form>
+
+          <div class="demo-credentials">
+            <strong>Contas de demonstração (pré-cadastradas no SQLite — senha: <code>123456</code>):</strong>
+            <div class="demo-buttons">
+              <button type="button" class="btn-demo" data-email="mariana.silva@email.com">
+                Morador (Mariana — Centro)
+              </button>
+              <button type="button" class="btn-demo" data-email="roberto.mendes@email.com">
+                Morador (Roberto — Jd. Primavera)
+              </button>
+              <button type="button" class="btn-demo" data-email="coleta@ecobairro.org.br">
+                Coletor (Cooperativa Verde Vida)
+              </button>
+              <button type="button" class="btn-demo" data-email="gestor@ecobairro.gov.br">
+                Gestor (Secretaria Meio Ambiente)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Novo Cadastro</h2>
+          <p class="subtitle">Crie sua conta com validação de CPF/CNPJ e e-mail único (RF01 / RN01).</p>
+          <form id="form-cadastro" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cad-nome">Nome Completo / Razão Social *</label>
+                <input type="text" id="cad-nome" placeholder="Ex.: Carlos Eduardo Souza" required />
+              </div>
+              <div class="form-group">
+                <label for="cad-cpf-cnpj">CPF ou CNPJ *</label>
+                <input type="text" id="cad-cpf-cnpj" placeholder="000.000.000-00" maxlength="18" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cad-email">E-mail *</label>
+                <input type="email" id="cad-email" placeholder="carlos@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="cad-telefone">Telefone / WhatsApp *</label>
+                <input type="text" id="cad-telefone" placeholder="(21) 99999-0000" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cad-bairro">Bairro *</label>
+                <input type="text" id="cad-bairro" placeholder="Ex.: Centro" required />
+              </div>
+              <div class="form-group">
+                <label for="cad-perfil">Perfil de Acesso *</label>
+                <select id="cad-perfil">
+                  <option value="MORADOR">Morador / Cidadão</option>
+                  <option value="COLETOR">Coletor / Cooperativa</option>
+                  <option value="GESTOR">Gestor Público</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cad-endereco">Endereço Completo *</label>
+              <input type="text" id="cad-endereco" placeholder="Rua, número e complemento" required />
+            </div>
+
+            <div class="form-group">
+              <label for="cad-senha">Senha (mínimo 6 caracteres — armazenada com hash seguro) *</label>
+              <input type="password" id="cad-senha" placeholder="Mínimo 6 caracteres" required />
+            </div>
+
+            <button type="submit" class="btn btn-secondary btn-block">Criar Conta e Entrar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: PAINEL PRINCIPAL (DASHBOARD) -->
+    <section id="view-dashboard" class="view-section hidden">
+      <div class="section-header-flex">
+        <div>
+          <h2 id="dashboard-titulo">Painel Geral — EcoBairro</h2>
+          <p id="dashboard-subtitulo" class="subtitle">
+            Acompanhe suas coletas seletivas e os indicadores da comunidade.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-outline-info" data-goto="ecopontos">Consultar Ecopontos</button>
+          <button class="btn btn-primary" data-goto="nova-solicitacao">+ Nova Solicitação</button>
+        </div>
+      </div>
+
+      <div id="notificacoes-box" class="notifications-panel hidden"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total de Solicitações</span>
+          <strong id="kpi-total" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-warning">
+          <span class="kpi-label">Pendentes</span>
+          <strong id="kpi-pendentes" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-info">
+          <span class="kpi-label">Agendadas / Em Rota</span>
+          <strong id="kpi-ativas" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-success">
+          <span class="kpi-label">Coletadas</span>
+          <strong id="kpi-coletadas" class="kpi-value">0</strong>
+        </div>
+        <div class="kpi-card kpi-accent">
+          <span class="kpi-label">Peso Reciclado (kg)</span>
+          <strong id="kpi-peso" class="kpi-value">0,0</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-flex">
+          <h3>Solicitações Recentes</h3>
+          <button class="btn btn-outline btn-sm" data-goto="consultas">Ver Histórico Completo →</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocolo</th>
+                <th>Morador / Bairro</th>
+                <th>Categoria</th>
+                <th>Quantidade</th>
+                <th>Data da Solicitação</th>
+                <th>Previsão / Conclusão</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-recentes"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: CADASTRO DE SOLICITAÇÃO DE COLETA (RF03 / Algoritmo 2) -->
+    <section id="view-nova-solicitacao" class="view-section hidden">
+      <div class="card form-card-centered">
+        <h2>Nova Solicitação de Coleta Seletiva</h2>
+        <p class="subtitle">
+          Informe o tipo de resíduo, a quantidade estimada e o endereço de retirada (RF03 / Algoritmo 2).
+        </p>
+
+        <form id="form-solicitacao" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="sol-categoria">Categoria do Resíduo *</label>
+              <select id="sol-categoria" required></select>
+            </div>
+            <div class="form-group">
+              <label for="sol-quantidade">Quantidade / Volume Estimado *</label>
+              <input
+                type="text"
+                id="sol-quantidade"
+                placeholder="Ex.: 2 sacos grandes (~12 kg)"
+                maxlength="50"
+                required
+              />
+            </div>
+          </div>
+
+          <div id="orientacao-descarte-box" class="info-callout hidden">
+            <strong>Orientação de Descarte:</strong>
+            <span id="orientacao-descarte-texto"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="sol-endereco">Endereço de Retirada *</label>
+            <input
+              type="text"
+              id="sol-endereco"
+              placeholder="Rua, número, complemento e bairro"
+              maxlength="200"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="sol-descricao">Descrição Detalhada dos Itens *</label>
+            <textarea
+              id="sol-descricao"
+              rows="3"
+              placeholder="Ex.: 3 caixas de papelão desmontadas, garrafas PET higienizadas e 1 teclado antigo."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" data-goto="dashboard">Cancelar e Voltar</button>
+            <button type="submit" class="btn btn-primary">Confirmar Solicitação de Coleta</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA 4: CONSULTA, HISTÓRICO E FILA FIFO (RF04, RF05, RF08 / Algoritmos 3 e 4) -->
+    <section id="view-consultas" class="view-section hidden">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2 id="consultas-titulo">Consulta e Gestão de Solicitações</h2>
+            <p id="consultas-subtitulo" class="subtitle">
+              Pesquise por protocolo, descrição ou filtre por bairro, categoria e status.
+            </p>
+          </div>
+          <label id="toggle-fifo-wrapper" class="fifo-toggle hidden">
+            <input type="checkbox" id="filtro-modo-fila" />
+            <span>Modo Fila FIFO por Bairro (mais antigas primeiro — Algoritmo 3)</span>
+          </label>
+        </div>
+
+        <div class="filter-bar filter-bar-4">
+          <input
+            type="text"
+            id="filtro-busca"
+            placeholder="Buscar por protocolo, descrição ou morador..."
+          />
+          <select id="filtro-bairro">
+            <option value="">Todos os Bairros</option>
+          </select>
+          <select id="filtro-categoria">
+            <option value="">Todas as Categorias</option>
+          </select>
+          <select id="filtro-status">
+            <option value="">Todos os Status</option>
+            <option value="PENDENTE">Pendente</option>
+            <option value="AGENDADA">Agendada</option>
+            <option value="EM_ROTA">Em Rota</option>
+            <option value="COLETADA">Coletada</option>
+            <option value="CANCELADA">Cancelada</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Protocolo</th>
+                <th>Morador / Bairro</th>
+                <th>Categoria &amp; Itens</th>
+                <th>Quantidade / Peso</th>
+                <th>Datas &amp; Atendimento</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-consultas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 5: ECOPONTOS (RF06 Consulta Pública e RF09 Gestão pelo Gestor) -->
+    <section id="view-ecopontos" class="view-section hidden">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2>Ecopontos — Pontos de Entrega Voluntária</h2>
+            <p class="subtitle">
+              Pesquise pontos fixos de descarte sustentável por bairro ou tipo de material aceito (RF06).
+            </p>
+          </div>
+          <button id="btn-voltar-auth" type="button" class="btn btn-outline btn-sm hidden" data-goto="auth">
+            ← Voltar ao Login
+          </button>
+        </div>
+
+        <div class="filter-bar filter-bar-2">
+          <input type="text" id="eco-filtro-bairro" placeholder="Filtrar ecopontos por bairro..." />
+          <input type="text" id="eco-filtro-material" placeholder="Filtrar por material (ex.: Eletrônico, Vidro, Óleo)..." />
+        </div>
+
+        <div id="grid-ecopontos" class="ecopontos-grid"></div>
+      </div>
+
+      <!-- Painel exclusivo do GESTOR (RF09) -->
+      <div id="card-gestao-ecoponto" class="card hidden" style="margin-top: 24px;">
+        <h3>Cadastrar Novo Ecoponto (Perfil Gestor — RF09)</h3>
+        <p class="subtitle">Adicione novos pontos de entrega voluntária diretamente no banco SQLite.</p>
+        <form id="form-ecoponto" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eco-nome">Nome do Ecoponto *</label>
+              <input type="text" id="eco-nome" placeholder="Ex.: Ecoponto Parque das Águas" required />
+            </div>
+            <div class="form-group">
+              <label for="eco-bairro">Bairro *</label>
+              <input type="text" id="eco-bairro" placeholder="Ex.: Boa Vista" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eco-endereco">Endereço Completo *</label>
+              <input type="text" id="eco-endereco" placeholder="Rua, número e referência" required />
+            </div>
+            <div class="form-group">
+              <label for="eco-horario">Horário de Funcionamento *</label>
+              <input type="text" id="eco-horario" placeholder="Ex.: Seg a Sáb — 08h às 17h" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="eco-materiais">Materiais Aceitos *</label>
+            <input type="text" id="eco-materiais" placeholder="Ex.: Papel, Plástico, Vidro, Metal, Eletrônicos" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Salvar Ecoponto</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA 6: RELATÓRIOS GERENCIAIS (RF10 / HU05) -->
+    <section id="view-relatorios" class="view-section hidden">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2>Relatórios Gerenciais de Coleta Seletiva</h2>
+            <p class="subtitle">
+              Indicadores consolidados por bairro, categoria de resíduo e satisfação dos moradores (RF10 / HU05).
+            </p>
+          </div>
+          <button id="btn-exportar-csv" class="btn btn-primary btn-sm">Exportar Relatório CSV</button>
+        </div>
+
+        <div class="kpi-grid kpi-grid-4">
+          <div class="kpi-card">
+            <span class="kpi-label">Solicitações Totais</span>
+            <strong id="rel-total" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card kpi-success">
+            <span class="kpi-label">Taxa de Conclusão</span>
+            <strong id="rel-taxa" class="kpi-value">0%</strong>
+          </div>
+          <div class="kpi-card kpi-accent">
+            <span class="kpi-label">Peso Total Coletado</span>
+            <strong id="rel-peso" class="kpi-value">0,00 kg</strong>
+          </div>
+          <div class="kpi-card kpi-warning">
+            <span class="kpi-label">Média das Avaliações</span>
+            <strong id="rel-media" class="kpi-value">-</strong>
+          </div>
+        </div>
+
+        <div class="reports-grid">
+          <div>
+            <h3>Desempenho por Bairro</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Bairro</th>
+                    <th>Solicitações</th>
+                    <th>Coletadas</th>
+                    <th>Peso Coletado (kg)</th>
+                  </tr>
+                </thead>
+                <tbody id="rel-tabela-bairros"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3>Volume por Categoria de Resíduo</h3>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th>Solicitações</th>
+                    <th>Coletadas</th>
+                    <th>Peso Coletado (kg)</th>
+                  </tr>
+                </thead>
+                <tbody id="rel-tabela-categorias"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 7: INSPEÇÃO DO BANCO DE DADOS SQLITE REAL -->
+    <section id="view-banco-dados" class="view-section hidden">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <h2>Verificação do Banco de Dados Relacional (SQLite Real)</h2>
+            <p id="db-meta-info" class="subtitle">
+              Consultando diretamente as tabelas persistidas em <code>database/ecobairro.db</code>.
+            </p>
+          </div>
+          <div class="header-actions">
+            <button id="btn-refresh-db" class="btn btn-outline btn-sm">Atualizar Tabelas</button>
+            <button id="btn-reset-db" class="btn btn-danger btn-sm">Restaurar Seed SQL</button>
+          </div>
+        </div>
+
+        <h3 class="db-table-title">1. Tabela: USUARIO</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>id_usuario (PK)</th>
+                <th>nome</th>
+                <th>cpf_cnpj (UNIQUE)</th>
+                <th>email (UNIQUE)</th>
+                <th>bairro</th>
+                <th>perfil</th>
+                <th>senha_hash (PBKDF2)</th>
+              </tr>
+            </thead>
+            <tbody id="db-usuarios"></tbody>
+          </table>
+        </div>
+
+        <h3 class="db-table-title">2. Tabela: CATEGORIA_RESIDUO</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>id_categoria (PK)</th>
+                <th>nome_categoria (UNIQUE)</th>
+                <th>orientacao_descarte</th>
+              </tr>
+            </thead>
+            <tbody id="db-categorias"></tbody>
+          </table>
+        </div>
+
+        <h3 class="db-table-title">3. Tabela: SOLICITACAO_COLETA</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>id_solicitacao (PK)</th>
+                <th>id_usuario (FK)</th>
+                <th>id_categoria (FK)</th>
+                <th>descricao_itens</th>
+                <th>quantidade_estimada</th>
+                <th>data_solicitacao</th>
+                <th>status</th>
+              </tr>
+            </thead>
+            <tbody id="db-solicitacoes"></tbody>
+          </table>
+        </div>
+
+        <h3 class="db-table-title">4. Tabela: ATENDIMENTO_COLETA</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>id_atendimento (PK)</th>
+                <th>id_solicitacao (FK)</th>
+                <th>id_coletor (FK)</th>
+                <th>data_agendada</th>
+                <th>data_conclusao</th>
+                <th>peso_coletado_kg</th>
+                <th>observacao_coletor</th>
+              </tr>
+            </thead>
+            <tbody id="db-atendimentos"></tbody>
+          </table>
+        </div>
+
+        <h3 class="db-table-title">5. Tabela: AVALIACAO</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>id_avaliacao (PK)</th>
+                <th>id_solicitacao (FK)</th>
+                <th>nota (1..5)</th>
+                <th>comentario</th>
+                <th>data_avaliacao</th>
+              </tr>
+            </thead>
+            <tbody id="db-avaliacoes"></tbody>
+          </table>
+        </div>
+
+        <h3 class="db-table-title">6. Tabela Complementar: ECOPONTO (RF06 / RF09)</h3>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>id_ecoponto (PK)</th>
+                <th>nome</th>
+                <th>bairro</th>
+                <th>materiais_aceitos</th>
+                <th>horario_funcionamento</th>
+                <th>ativo</th>
+              </tr>
+            </thead>
+            <tbody id="db-ecopontos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: AGENDAR COLETA (Algoritmo 3) -->
+  <div id="modal-agendar" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Agendar Coleta — Protocolo #<span id="agendar-protocolo"></span></h3>
+      <p class="subtitle">Defina a data/horário previstos para retirada e crie o registro em <code>atendimento_coleta</code>.</p>
+      <form id="form-modal-agendar">
+        <input type="hidden" id="agendar-id" />
+        <div class="form-group">
+          <label for="agendar-data">Data e Horário Previstos *</label>
+          <input type="datetime-local" id="agendar-data" required />
+        </div>
+        <div class="form-group">
+          <label for="agendar-obs">Observação do Coletor (opcional)</label>
+          <input type="text" id="agendar-obs" placeholder="Ex.: Rota matinal — deixar na portaria" maxlength="255" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-agendar">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Confirmar Agendamento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONCLUIR COLETA (Algoritmo 3 + RN07) -->
+  <div id="modal-concluir" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Concluir Coleta — Protocolo #<span id="concluir-protocolo"></span></h3>
+      <p class="subtitle">Informe o peso real aferido pela cooperativa (RN07: valor maior que zero).</p>
+      <form id="form-modal-concluir">
+        <input type="hidden" id="concluir-id" />
+        <div class="form-group">
+          <label for="concluir-peso">Peso Coletado (kg) *</label>
+          <input type="number" id="concluir-peso" step="0.1" min="0.1" placeholder="Ex.: 7.5" required />
+        </div>
+        <div class="form-group">
+          <label for="concluir-obs">Observação Operacional (opcional)</label>
+          <input type="text" id="concluir-obs" placeholder="Ex.: Material bem separado e limpo" maxlength="255" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-concluir">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Finalizar Coleta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: AVALIAR ATENDIMENTO (Tabela AVALIACAO + RN08) -->
+  <div id="modal-avaliar" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Avaliar Atendimento — Protocolo #<span id="avaliar-protocolo"></span></h3>
+      <p class="subtitle">Atribua uma nota de 1 a 5 estrelas para o serviço prestado pela cooperativa.</p>
+      <form id="form-modal-avaliar">
+        <input type="hidden" id="avaliar-id" />
+        <div class="form-group">
+          <label for="avaliar-nota">Nota de Satisfação (1 a 5) *</label>
+          <select id="avaliar-nota" required>
+            <option value="5">5 ★ — Excelente</option>
+            <option value="4">4 ★ — Muito bom</option>
+            <option value="3">3 ★ — Bom</option>
+            <option value="2">2 ★ — Regular</option>
+            <option value="1">1 ★ — Precisa melhorar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="avaliar-comentario">Comentário (opcional)</label>
+          <textarea id="avaliar-comentario" rows="3" maxlength="300" placeholder="Conte como foi o recolhimento..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-avaliar">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Enviar Avaliação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        EcoBairro MVP — Projetos e Práticas de Extensão II (ADS) | HTML5, CSS3, JavaScript, API Python &amp; Banco SQLite 3
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
